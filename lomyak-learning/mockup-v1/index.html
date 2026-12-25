@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ห้องเรียนล้มยักษ์ mockup v1</title>
+<meta name="claude:search" content="Clickable Thai mockup of the Lomyak e-learning web app for SME owners. A learner signs in, sees a staircase of four course stages with the giant mascot, takes the X-Ray lesson, copies a prompt, sends homework and posts in the community. Orange, dark brown and cream brand look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700;800;900&family=Noto+Sans:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--dark:#321E18;--brown:#8C5D3D;--tan:#C29A6A;--gold:#DEAB56;--orange:#CA6026;--cream:#FFF7EA;--line:#ead9c0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--dark);font:17px/1.65 "Noto Sans Thai","Noto Sans",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.25;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.35;font-weight:800}
+h3{font-size:19px;line-height:1.45;font-weight:800}
+.wrap{max-width:1200px;margin:auto;padding-inline:20px}
+button,.btn{font:inherit;font-weight:800;font-size:19px;min-height:52px;padding:10px 26px;border:0;border-radius:999px;background:var(--orange);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+button:hover,.btn:hover{filter:brightness(.93)}
+button:disabled{background:var(--line);color:#6b5142;cursor:not-allowed;filter:none}
+:focus-visible{outline:3px solid var(--dark);outline-offset:3px}
+.light{background:var(--cream);color:var(--dark)}
+.plain{background:none;color:var(--dark);border:2px solid var(--dark);font-size:17px}
+.small{font-size:15px;color:#6b4a38}
+[hidden]{display:none!important}
+
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:8px 22px;min-height:68px}
+header img{height:26px;display:block}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{color:var(--dark);text-decoration:none;font-weight:700;padding:10px 14px;border-radius:999px;min-height:44px;white-space:nowrap}
+nav a[aria-current]{background:var(--dark);color:var(--cream)}
+
+/* login */
+#login{min-height:100dvh;display:grid;grid-template-columns:1.1fr 1fr}
+.poster{background:var(--orange);display:grid;place-items:center;padding:32px;position:relative;overflow:hidden}
+.poster img{width:min(400px,72%);position:relative}
+.poster svg{position:absolute;right:0;bottom:0;width:62%;fill:var(--dark)}
+.enter{display:grid;align-content:center;gap:18px;padding:40px clamp(24px,6vw,88px);max-width:640px}
+.enter .btns{display:grid;gap:12px;margin-top:8px}
+.fb{background:#0866FF}
+
+/* staircase */
+.hero{background:var(--orange);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:end}
+.say{padding-block:52px 56px;display:grid;gap:18px;justify-items:start;align-self:center}
+.say p{font-size:19px;font-weight:700}
+.stairs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);align-items:end;height:470px;margin-right:calc((min(1200px,100vw) - 100vw)/2 - 20px)}
+.stairs div{background:var(--dark);color:var(--cream);padding:14px 14px;height:calc(70px + var(--i)*62px);font-weight:800;line-height:1.4}
+.stairs div span{display:block;font-weight:500;font-size:15px}
+.stairs .now{background:var(--gold);color:var(--dark)}
+#climber{position:absolute;width:clamp(120px,23%,190px);left:calc(var(--s)*25% + 12.5%);bottom:calc(66px + var(--s)*62px);transform:translateX(-50%);transition:left .7s cubic-bezier(.3,1.5,.5,1),bottom .7s cubic-bezier(.3,1.5,.5,1)}
+
+section.band{padding-block:52px}
+.cream{background:var(--cream)}
+.row{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;min-height:48px;padding:0;background:var(--dark);font-size:22px}
+.days{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.days article{flex:0 0 250px;scroll-snap-align:start;background:#fff;border-radius:16px;padding:18px 20px;display:grid;align-content:start;gap:6px}
+.days .today{background:var(--gold)}
+.days .today .small{color:var(--dark)}
+.team{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.team div{border:2px dashed var(--tan);border-radius:16px;padding:20px 10px;text-align:center;font-weight:800;display:grid;gap:10px;justify-items:center;align-content:start}
+.team svg{width:54px;fill:var(--tan)}
+
+/* lesson */
+.lesson{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;padding-block:32px 64px;align-items:start}
+.video{background:var(--orange);color:#fff;border-radius:20px;aspect-ratio:16/9;position:relative;overflow:hidden;margin-bottom:22px}
+.video b{position:absolute;left:6%;top:12%;width:52%;font-size:clamp(22px,3.4vw,40px);line-height:1.3;font-weight:900}
+.video img{position:absolute;right:5%;bottom:16%;width:33%}
+.video p{position:absolute;inset:auto 0 0;background:var(--dark);color:var(--cream);padding:10px 20px;font-size:15px}
+.parts{display:grid;gap:12px}
+details{border:2px solid var(--line);border-radius:16px;background:#fff}
+details[open]{border-color:var(--orange)}
+summary{cursor:pointer;font-weight:800;font-size:18px;padding:14px 20px;min-height:52px}
+details>div{padding:0 20px 20px;display:grid;gap:14px;justify-items:start}
+blockquote{margin:0;background:var(--cream);border-radius:12px;padding:16px 18px;font-weight:500;width:100%}
+textarea{font:inherit;width:100%;min-height:120px;border:2px solid var(--tan);border-radius:12px;padding:12px 14px;color:inherit;background:#fff;resize:vertical}
+label{font-weight:700}
+.done{background:var(--gold);border-radius:20px;padding:26px;display:grid;gap:14px;justify-items:start}
+
+/* community */
+.talk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;padding-block:44px 64px;align-items:start}
+.talk>div{display:grid;gap:20px}
+.box{background:var(--cream);border-radius:20px;padding:24px;display:grid;gap:14px;justify-items:start}
+.check{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:500}
+.check input{width:24px;height:24px;accent-color:var(--orange);flex:none}
+.post{border-bottom:1px solid var(--line);padding-bottom:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{text-align:center;padding:16px 20px 30px;display:grid;gap:8px;justify-items:center}
+.empty img{width:170px}
+.week{list-style:none;margin:0;padding:0}
+.week li{display:grid;grid-template-columns:104px 1fr;padding:11px 14px;border-bottom:1px solid var(--line)}
+.week .today{background:var(--gold);border-radius:12px;border:0}
+footer{background:var(--dark);color:var(--cream);padding-block:24px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;font-size:15px}
+footer button{background:none;border:1px solid var(--tan);font-size:15px;min-height:44px;padding:6px 18px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--dark);color:var(--cream);padding:14px 22px;border-radius:14px;width:max-content;max-width:calc(100vw - 32px);z-index:9;border:2px solid var(--gold)}
+
+@media(max-width:860px){
+ #login{grid-template-columns:1fr;grid-template-rows:minmax(270px,42dvh) auto}
+ .poster img{width:auto;height:min(300px,36dvh)}
+ .enter{padding-block:30px;align-content:start}
+ .hero .wrap,.lesson,.talk{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap{gap:0}
+ .say{padding-block:32px 0}
+ .stairs{height:290px;margin-inline:-20px}
+ .stairs div{height:calc(82px + var(--i)*36px);padding:10px 8px;font-size:15px}
+ .stairs div span{font-size:13px}
+ #climber{bottom:calc(78px + var(--s)*36px)}
+ #climber{width:92px}
+ #climber[data-s="0"]{left:12.5%}
+ .video b{width:62%;font-size:20px}
+ .team{grid-template-columns:repeat(2,1fr)}
+ section.band{padding-block:38px}
+ header .wrap{flex-wrap:wrap;padding-block:12px 8px}
+ header .site{margin-left:auto}
+ nav{order:3;width:100%;margin:0}
+ nav a{flex:1;text-align:center;padding-inline:6px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="login" data-view="login" hidden>
+  <div class="poster">
+    <svg viewBox="0 0 400 200" aria-hidden="true"><path d="M0 200v-40h100v-40h100v-40h100V40h100v160z"/></svg>
+    <img src="img/signature.png" alt="โลโก้ล้มยักษ์พร้อมมาสคอตยักษ์">
+  </div>
+  <div class="enter">
+    <h1>ล้มยักษ์ด้วยเกมที่ยักษ์เล่นไม่เป็น</h1>
+    <p>ห้องเรียน AI สำหรับเจ้าของธุรกิจ SME เริ่มจากธุรกิจของคุณเอง ไม่ต้องเก่งเทคโนโลยี</p>
+    <div class="btns">
+      <button class="fb" data-in="Facebook">เข้าเรียนด้วย Facebook</button>
+      <button class="plain" data-in="เว็บล้มยักษ์">ใช้บัญชีเว็บล้มยักษ์</button>
+    </div>
+    <p class="small">ใช้บัญชีเดียวได้ทั้งเว็บและห้องเรียน เราไม่โพสต์อะไรบน Facebook ของคุณเอง</p>
+  </div>
+</main>
+
+<div id="app" hidden>
+<header><div class="wrap">
+  <a href="#home" aria-label="หน้าบ้าน"><img src="img/wordmark.png" alt="LOMYAK"></a>
+  <nav aria-label="เมนูหลัก"><a href="#home">หน้าบ้าน</a><a href="#lesson">บทเรียน</a><a href="#community">ชุมชน</a></nav>
+  <a class="site small" href="https://lomyakacdemy.com">ไปเว็บล้มยักษ์</a>
+</div></header>
+
+<main data-view="home" hidden>
+  <div class="hero"><div class="wrap">
+    <div class="say">
+      <h1 id="hi"></h1><p id="hint"></p>
+      <a class="btn light" id="go"></a>
+    </div>
+    <div class="stairs" id="stairs"></div>
+  </div></div>
+  <section class="band cream"><div class="wrap">
+    <div class="row"><h2>AI วันละเรื่อง</h2><div class="arrows"><button data-move="-1" aria-label="เลื่อนไปก่อนหน้า">‹</button><button data-move="1" aria-label="เลื่อนไปถัดไป">›</button></div></div>
+    <div class="days" id="days" tabindex="0" aria-label="หัวข้อคลิปรายวัน"></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="row"><div><h2>ทีม AI ของคุณ</h2><p>มี 6 เก้าอี้รออยู่ คุณจะได้สร้างทีมทีละตำแหน่งในขั้น 3</p></div></div>
+    <div class="team" id="team"></div>
+  </div></section>
+</main>
+
+<main data-view="lesson" hidden><div class="wrap lesson">
+  <div>
+    <div class="video"><b>X-Ray ธุรกิจ 6 ด้าน</b><img src="img/mascot.png" alt=""><p>พื้นที่วิดีโอ รอไฟล์บทเรียนจริง</p></div>
+    <h2>X-Ray ธุรกิจ 6 ด้าน</h2>
+    <p>ให้ AI สัมภาษณ์คุณ แล้วหาจุดที่รั่วที่สุดในธุรกิจ บทนี้เรียนฟรี</p>
+  </div>
+  <div class="parts">
+    <details name="p" open><summary>1. ปัญหาของธุรกิจ</summary><div><p>เจ้าของธุรกิจหลายคนมีไอเดีย แต่ยังไม่เห็นว่าควรเริ่มตรงไหนก่อน</p></div></details>
+    <details name="p"><summary>2. หลักคิดเชิงกลยุทธ์</summary><div><p>วินิจฉัยธุรกิจก่อน แล้วค่อยสร้างทีม AI ไปแก้จุดนั้น</p></div></details>
+    <details name="p"><summary>3. ทำตามทีละขั้น</summary><div><p>คัดลอกข้อความนี้ไปวางใน ChatGPT, Claude หรือ Gemini แล้วตอบทีละคำถาม</p><blockquote id="prompt">สัมภาษณ์ผม ทีละคำถาม เรื่องธุรกิจ 6 ด้าน แล้วบอกจุดที่รั่ว</blockquote><button id="copy">คัดลอก prompt</button></div></details>
+    <details name="p"><summary>4. ทำเสร็จแล้วต้องเห็นอะไร</summary><div><p>จุดที่รั่วที่สุดของธุรกิจ และงานแรกที่ควรให้ AI ช่วย</p></div></details>
+    <details name="p" id="hw"><summary>5. การบ้านกับธุรกิจของคุณ</summary><div>
+      <label for="answer">จุดที่รั่วที่สุดในธุรกิจของคุณคืออะไร</label>
+      <textarea id="answer" placeholder="เขียนสั้นๆ จากที่ AI สรุปให้"></textarea>
+      <button id="send" disabled>ส่งการบ้าน</button>
+      <p class="small">การบ้านเห็นเฉพาะคุณ จนกว่าคุณจะเลือกแชร์เอง</p></div></details>
+    <div class="done" id="done" hidden><h2>จบบทแรกแล้ว</h2><p>คุณเห็นจุดที่ควรเริ่มแล้ว ลองเล่าให้เพื่อนเจ้าของธุรกิจฟังได้นะ</p><button id="tell">เล่าในชุมชน</button><a class="btn plain" href="#home">กลับหน้าบ้าน</a></div>
+  </div>
+</div></main>
+
+<main data-view="community" hidden><div class="wrap talk">
+  <div>
+    <h1>ชุมชนล้มยักษ์</h1>
+    <div class="box">
+      <label for="msg">วันนี้อยากเล่าหรือถามอะไร</label>
+      <textarea id="msg" placeholder="เช่น งานที่อยากให้ AI ช่วย หรือสิ่งที่ลองแล้วได้ผล"></textarea>
+      <label class="check"><input type="checkbox" id="share">แชร์ไป Facebook ด้วย</label>
+      <button id="post" disabled>โพสต์</button>
+    </div>
+    <div id="posts"></div>
+  </div>
+  <div><h2>แต่ละวันมีอะไร</h2><ul class="week" id="week"></ul></div>
+</div></main>
+
+<footer><div class="wrap"><span>Mockup v1 สำหรับดูหน้าตาและลองกด ข้อมูลเก็บในเครื่องของคุณเท่านั้น</span><button id="reset">เริ่มลองใหม่</button></div></footer>
+</div>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), KEY='lomyak-mock-1';
+const steps=[['มองเห็น','ขั้น 1'],['วางกลยุทธ์','ขั้น 2'],['สร้างทีม AI','ขั้น 3'],['วัดผลและขยาย','ขั้น 4']];
+const team=['การตลาด','ตอบ LINE','ใบเสนอราคา','การเงิน','HR','ผู้ช่วย CEO'];
+// index = Date.getDay()
+const week=[['อาทิตย์','ชวนเข้าชุมชน'],['จันทร์','ลูกน้อง AI 60 วิ'],['อังคาร','AI เข้าใจผิด'],['พุธ','เคสล้มยักษ์'],['พฤหัสบดี','Prompt พร้อมใช้'],['ศุกร์','X-Ray คลินิก'],['เสาร์','เบื้องหลังระบบ']];
+// from the content calendar, one per day starting 25 Dec 2026
+const clips=['ของขวัญปีนี้: ลูกน้อง AI ที่ไม่ต้องจ่ายเงินเดือน','ระบบ AI ตอบ LINE ที่ทีมเราใช้เองทุกวัน','เปิดชุมชนล้มยักษ์ฟรี มาเรียน AI ด้วยกันทุกวัน','ให้ AI สรุปยอดขายทั้งปีใน 3 นาที','ตั้งเป้าปีใหม่ด้วย AI แบบผิดวิธี แผนสวยแต่ไม่เกิด','จากหนี้ 10 ล้าน สู่คิวเต็ม 6 เดือน ปีที่เปลี่ยนทุกอย่าง','Prompt วางแผนธุรกิจปี 2027 ในหน้าเดียว','3 งานที่ควรยกให้ AI ตั้งแต่วันแรกของปี','สร้างผู้ช่วย CEO ด้วย AI ยังไง ตอน 1','สรุปสัปดาห์และชวนดูไลฟ์ X-Ray ครั้งแรก'];
+const fresh=()=>({in:'',done:false,answer:'',msg:'',posts:[]});
+let s=fresh(); try{s={...s,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+let timer; const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3800)};
+const now=new Date();
+
+$('stairs').innerHTML=steps.map(([n,k],i)=>`<div style="--i:${i}">${n}<span>${k}</span></div>`).join('')+'<img id="climber" src="img/mascot.png" alt="มาสคอตยักษ์ยืนอยู่บนขั้นปัจจุบัน">';
+$('team').innerHTML=team.map(t=>`<div><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M14 4h32v28H14zM8 36h44v8H8zM12 44h7v14h-7zM41 44h7v14h-7z"/></svg>${t}</div>`).join('');
+$('days').innerHTML=clips.map((c,i)=>{const d=new Date(2026,11,25+i),t=d.toDateString()===now.toDateString();return `<article class="${t?'today':''}"><span class="small">${t?'วันนี้ ':''}${week[d.getDay()][0]} ${d.toLocaleDateString('th-TH',{day:'numeric',month:'short'})}</span><h3>${c}</h3><span class="small">${week[d.getDay()][1]}</span></article>`}).join('');
+$('week').innerHTML=[1,2,3,4,5,6,0].map(i=>`<li class="${i===now.getDay()?'today':''}"><b>${week[i][0]}</b><span>${week[i][1]}</span></li>`).join('');
+
+const draw=()=>{
+  $('hi').textContent=s.done?'คุณเห็นจุดที่ควรเริ่มแล้ว':'เริ่มจากมองธุรกิจของคุณให้ชัด';
+  $('hint').textContent=s.done?'บทต่อไปกำลังเตรียม ระหว่างนี้แวะคุยกับเพื่อนๆ ได้':'บทแรกคือ X-Ray ธุรกิจ 6 ด้าน เรียนฟรี';
+  $('go').textContent=s.done?'ไปที่ชุมชน':'เริ่มบทแรก'; $('go').href=s.done?'#community':'#lesson';
+  document.querySelectorAll('#stairs div').forEach((e,i)=>e.classList.toggle('now',i===0));
+  $('climber').style.setProperty('--s',0); $('climber').dataset.s=0;
+  $('answer').value=s.answer; $('answer').readOnly=s.done; $('send').disabled=s.done||!s.answer.trim();
+  $('send').textContent=s.done?'ส่งแล้ว':'ส่งการบ้าน'; $('done').hidden=!s.done;
+  $('msg').value=s.msg; $('post').disabled=!s.msg.trim();
+  $('posts').replaceChildren(...(s.posts.length?s.posts.map(p=>{const e=document.createElement('div');e.className='post';const b=document.createElement('b');b.textContent='คุณ\n';e.append(b,p);return e}):[(()=>{const e=document.createElement('div');e.className='empty';e.innerHTML='<img src="img/mascot.png" alt=""><h3>มาเปิดวงคุยกัน</h3><p>เล่างานที่อยากให้ AI ช่วยสักหนึ่งอย่าง</p>';return e})()]));
+};
+const views=['login','home','lesson','community'];
+const route=()=>{
+  let v=location.hash.slice(1); if(!views.includes(v))v='home'; if(!s.in)v='login'; else if(v==='login')v='home';
+  document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==v); $('app').hidden=v==='login';
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  draw(); scrollTo(0,0);
+};
+document.querySelectorAll('[data-in]').forEach(b=>b.onclick=()=>{s.in=b.dataset.in;save();location.hash='home';route();toast(`ตัวอย่างการเข้าด้วย ${s.in} ยังไม่ได้เชื่อมบัญชีจริง`)});
+document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>$('days').scrollBy({left:b.dataset.move*264,behavior:'smooth'}));
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').textContent);toast('คัดลอกแล้ว ไปวางในแอป AI ได้เลย')}catch{toast('คัดลอกอัตโนมัติไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก')}};
+$('answer').oninput=e=>{s.answer=e.target.value;$('send').disabled=!s.answer.trim();save()};
+$('send').onclick=()=>{s.done=true;save();draw();$('done').scrollIntoView({block:'center'})};
+$('tell').onclick=()=>{s.msg=s.msg||'จุดที่เจอจาก X-Ray: '+s.answer;save();location.hash='community'};
+$('msg').oninput=e=>{s.msg=e.target.value;$('post').disabled=!s.msg.trim();save()};
+$('post').onclick=()=>{s.posts.unshift(s.msg.trim());s.msg='';save();draw();toast($('share').checked?'โพสต์แล้ว ระบบจริงจะเปิดหน้าต่างแชร์ของ Facebook ให้กดยืนยัน':'โพสต์ในชุมชนแล้ว');$('share').checked=false};
+$('reset').onclick=()=>{s=fresh();save();location.hash='login';route()};
+addEventListener('hashchange',route); route();
+}
+</script>
+</body>
+</html>
